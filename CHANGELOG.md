@@ -16,6 +16,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `mirror://mirrors.ubuntu.com/mirrors.txt` for automatic geographic
   mirror selection. `security.ubuntu.com` is left untouched.
 
+### Fixed
+
+- `qemu_builder()` with its default arguments did not give a working QEMU on
+  `ubuntu:22.04` nor on `ubuntu:26.04`. It now builds QEMU 10.0.2 on 22.04,
+  24.04 and 26.04:
+  - `libgdk-pixbuf2.0-dev`, a transitional package gone in 26.04
+    (`E: Package 'libgdk-pixbuf2.0-dev' has no installation candidate`),
+    became `libgdk-pixbuf-2.0-dev`, and `libncursesw5-dev` (a virtual package
+    since 24.04) became `libncurses-dev`.
+  - `qemu_dependencies()` now includes `libfdt-dev`: without it QEMU builds
+    its bundled libfdt, which does not compile on 26.04
+    (`-Werror=discarded-qualifiers`).
+  - `qemu_dependencies()` now includes `python3-tomli`, which QEMU's
+    configure needs with the Python 3.10 of 22.04.
+  - `qemu_builder()` runs `ldconfig` after `make install`: on 22.04 the
+    system emulators loaded the libslirp of the distribution instead of the
+    newer one QEMU installs, and did not start.
+
 ## [0.0.7] - 2026-03-28
 
 ### Added
