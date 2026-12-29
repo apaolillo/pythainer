@@ -155,7 +155,7 @@ def get_user_builder(
     base_ubuntu_image: str,
     user_name: str = "user",
     lib_dir: str = "/home/${USER_NAME}/workspace/libraries",
-    cmake_version: str = "3.27.9",
+    cmake_version: str = "4.5.2",
     packages: List[str] = (),
     apt_mirror: str | None = None,
 ) -> UbuntuDockerBuilder:
@@ -244,7 +244,7 @@ def get_user_gui_builder(
     base_ubuntu_image: str,
     user_name: str = "user",
     lib_dir: str = "/home/${USER_NAME}/workspace/libraries",
-    cmake_version: str = "3.27.9",
+    cmake_version: str = "4.5.2",
     packages: List[str] = (),
 ) -> UbuntuDockerBuilder:
     """
