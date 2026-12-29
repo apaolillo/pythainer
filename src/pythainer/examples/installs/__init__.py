@@ -65,7 +65,7 @@ def clspv_build_install(
 def rtde_lib_install_from_src(
     builder: DockerBuilder,
     workdir: str,
-    rtde_commit: str = "a9586d09145aa4e012246236976dc79ecc7233d5",
+    rtde_commit: str = "c170932cbce6fa8cd114d3f9dc9169500dd1781d",
     debug: bool = True,
 ) -> None:
     """
