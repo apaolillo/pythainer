@@ -615,6 +615,7 @@ def qemu_dependencies(
         # Core build tools
         "build-essential",
         "diffutils",
+        "libfdt-dev",
         "libglib2.0-dev",
         "libpixman-1-dev",
         "meson",
@@ -622,6 +623,7 @@ def qemu_dependencies(
         "pkg-config",
         "python3",
         "python3-dev",
+        "python3-tomli",
         "python3-venv",
     ]
 
@@ -640,7 +642,7 @@ def qemu_dependencies(
     if _want("gtk"):
         packages += [
             "libepoxy-dev",
-            "libgdk-pixbuf2.0-dev",
+            "libgdk-pixbuf-2.0-dev",
             "libgtk-3-dev",
             "libx11-dev",
         ]
@@ -668,7 +670,7 @@ def qemu_dependencies(
 
     if _want("curses"):
         packages += [
-            "libncursesw5-dev",
+            "libncurses-dev",
         ]
 
     if _want("pa"):
@@ -740,6 +742,9 @@ def qemu_builder(
         f'./configure --target-list="{target_list}" {disables_str} {enables_str}',
         "make -j$(nproc)",
         "sudo make install",
+        # QEMU may install bundled libraries (e.g., libslirp) under /usr/local/lib:
+        # refresh the linker cache so its binaries load them, not older system ones.
+        "sudo ldconfig",
     ]
 
     if cleanup:
