@@ -33,7 +33,7 @@ def get_qemu_builder(
     user_name: str,
     work_dir: str,
     base_ubuntu_image: str = "ubuntu:24.04",
-    qemu_version: str = "10.0.2",
+    qemu_version: str = "11.2.0",
 ) -> UbuntuDockerBuilder:
     """
     Create a Docker builder for a QEMU installation.
@@ -50,7 +50,7 @@ def get_qemu_builder(
              Defaults to "ubuntu:24.04".
         qemu_version (str, optional):
             QEMU version to build from source.
-            Defaults to "10.0.2".
+            Defaults to "11.2.0".
 
     Returns:
         UbuntuDockerBuilder: Configured builder instance ready to build the image.
