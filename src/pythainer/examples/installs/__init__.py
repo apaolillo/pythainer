@@ -121,7 +121,7 @@ def rtde_lib_install_from_src(
 def realsense2_lib_install_from_src(
     builder: DockerBuilder,
     workdir: str,
-    commit: str = "v2.55.1",
+    commit: str = "v2.59.2",
     debug: bool = True,
     extra_cmake_options: Dict[str, str] | None = None,
 ) -> None:
