@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `realsense2_lib_install_from_src()` now installs librealsense v2.59.2 by
   default (was v2.55.1). v2.55.1 declares a CMake minimum of 3.1.0, which
   CMake 4 rejects; v2.59.2 builds with CMake 3.27.9 and with CMake 4.5.2.
+- Default `cmake_version` of `get_user_builder()` and `get_user_gui_builder()`
+  is now 4.5.2 (was 3.27.9). CMake 3.27.9 does not compile with the GCC 15
+  of `ubuntu:26.04`, so both builders failed there with their default
+  arguments. CMake 4 rejects projects that declare a minimum version below
+  3.5: pass `cmake_version` explicitly to build such a project.
 
 ### Fixed
 
