@@ -33,6 +33,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `qemu_builder()` runs `ldconfig` after `make install`: on 22.04 the
     system emulators loaded the libslirp of the distribution instead of the
     newer one QEMU installs, and did not start.
+- `vtune_builder()` failed on `ubuntu:24.04` and `ubuntu:26.04`, and now
+  builds on 22.04, 24.04 and 26.04:
+  - `libasound2` has no installation candidate since 24.04 (the library is
+    packaged as `libasound2t64` there); the list now names `libasound2-dev`,
+    which exists on the three releases and pulls the right runtime library.
+  - `libgdk-pixbuf2.0-dev`, a transitional package gone in 26.04, became
+    `libgdk-pixbuf-2.0-dev`.
+  - `apt-key` no longer exists on 26.04; the Intel repository key is now
+    stored in its own keyring and referenced with `signed-by`.
 
 ## [0.0.7] - 2026-03-28
 
