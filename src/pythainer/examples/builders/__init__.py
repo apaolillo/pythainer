@@ -465,24 +465,28 @@ def vtune_builder(
     builder.add_packages(
         packages=[
             "libnss3-dev",
-            "libgdk-pixbuf2.0-dev",
+            "libgdk-pixbuf-2.0-dev",
             "libgtk-3-dev",
             "libxss-dev",
-            "libasound2",
+            "libasound2-dev",
             "xdg-utils",
             "kmod",
+            "gnupg",
         ]
     )
 
     builder.user()
     builder.workdir(path=lib_dir)
+    # apt-key is gone from recent Ubuntu releases: store the Intel key in its own
+    # keyring and reference it from the repository entry.
+    intel_repo = "https://apt.repos.intel.com"
+    intel_key_url = f"{intel_repo}/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB"
+    intel_keyring = "/usr/share/keyrings/oneapi-archive-keyring.gpg"
     builder.run_multiple(
         [
-            "wget https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB",
-            "sudo apt-key add GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB",
-            "rm GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB",
+            f"wget -O- {intel_key_url} | gpg --dearmor | sudo tee {intel_keyring} > /dev/null",
             (
-                'echo "deb https://apt.repos.intel.com/oneapi all main"'
+                f'echo "deb [signed-by={intel_keyring}] {intel_repo}/oneapi all main"'
                 " | sudo tee /etc/apt/sources.list.d/oneAPI.list"
             ),
         ]
