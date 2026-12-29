@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of `ubuntu:26.04`, so both builders failed there with their default
   arguments. CMake 4 rejects projects that declare a minimum version below
   3.5: pass `cmake_version` explicitly to build such a project.
+- Default `version` of `qemu_builder()` is now 11.2.0 (was 10.0.2). QEMU
+  11.2.0 needs Python 3.12 or newer to configure, so the default builds on
+  `ubuntu:24.04` and `ubuntu:26.04` but no longer on `ubuntu:22.04`: pass
+  `version="10.0.2"` to build QEMU there.
 
 ### Fixed
 

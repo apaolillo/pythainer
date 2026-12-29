@@ -202,12 +202,12 @@ from pythainer.examples.builders import get_user_builder, rust_builder, qemu_bui
 image = "devtools"
 b = get_user_builder(image_name=image, base_ubuntu_image="ubuntu:24.04")
 b |= rust_builder()  # add a Rust toolchain
-b |= qemu_builder(version="10.0.2", cleanup=False)  # add QEMU from source
+b |= qemu_builder(version="11.2.0", cleanup=False)  # add QEMU from source
 b.build()
 ```
 
 Starting a runner from this builder will give a container environment where
-both Rust and QEMU v10.0.2 are installed.
+both Rust and QEMU v11.2.0 are installed.
 
 You can apply the same pattern to, for example, **ROS 2** and **CUDA**: write
 (or reuse) two small recipes `ros2_builder()` and `cuda_builder()`, then

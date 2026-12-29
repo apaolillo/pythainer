@@ -694,7 +694,7 @@ def qemu_dependencies(
 
 
 def qemu_builder(
-    version: str = "10.0.2",
+    version: str = "11.2.0",
     targets: Tuple[str, ...] = ("aarch64-linux-user", "aarch64-softmmu", "riscv64-softmmu"),
     disables: Tuple[str, ...] = ("xen",),
     enables: Tuple[str, ...] = ("sdl", "gtk", "slirp"),
@@ -705,7 +705,7 @@ def qemu_builder(
 
     Parameters:
         version (str):
-            QEMU version to fetch from https://download.qemu.org (e.g., "10.0.2").
+            QEMU version to fetch from https://download.qemu.org (e.g., "11.2.0").
         targets (Iterable[str]):
             QEMU target list passed to `--target-list` during configure.
             Examples include "aarch64-linux-user", "aarch64-softmmu", "riscv64-softmmu".
