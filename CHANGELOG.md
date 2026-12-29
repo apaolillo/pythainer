@@ -53,6 +53,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `libgdk-pixbuf-2.0-dev`.
   - `apt-key` no longer exists on 26.04; the Intel repository key is now
     stored in its own keyring and referenced with `signed-by`.
+- `rtde_lib_install_from_src()` failed on `ubuntu:24.04`: the pybind11
+  fetched by its default ur_rtde release, 1.5.8, needs Python's `distutils`,
+  which Python 3.12 removed. CMake 4 also rejects that pybind11. The default
+  is now upstream commit `c170932`, which fixes both; the latest release,
+  1.6.0, does not.
 
 ## [0.0.7] - 2026-03-28
 
