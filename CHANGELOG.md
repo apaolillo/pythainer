@@ -33,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `scripts/install_venv.sh` now installs pythainer itself, in editable mode
+  with its test dependencies. The venv it created could not import
+  pythainer, so the unit tests and the `pythainer` command did not run
+  there.
 - `qemu_builder()` with its default arguments did not give a working QEMU on
   `ubuntu:22.04` nor on `ubuntu:26.04`. It now builds QEMU 10.0.2 on 22.04,
   24.04 and 26.04:
