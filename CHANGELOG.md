@@ -62,6 +62,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which Python 3.12 removed. CMake 4 also rejects that pybind11. The default
   is now upstream commit `c170932`, which fixes both; the latest release,
   1.6.0, does not.
+- `gui_runner()` no longer passes an environment variable named after the
+  host's `XAUTHORITY` path, which had no effect, and no longer prints the
+  list of input devices.
 
 ## [0.0.7] - 2026-03-28
 

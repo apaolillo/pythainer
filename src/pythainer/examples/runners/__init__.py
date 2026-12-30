@@ -35,16 +35,12 @@ def gui_runner(mount_input_events: bool = True) -> DockerRunner:
         tmp_x11_path_str = f"{tmp_x11_path}"
         volumes[tmp_x11_path_str] = tmp_x11_path_str
 
-    if xauthority := os.environ.get("XAUTHORITY"):
-        environment_variables[f"{xauthority}"] = "/root/.Xauthority"
-
     devices = []
 
     if mount_input_events:
         input_devices = [
             f"/dev/input/{d}" for d in os.listdir("/dev/input") if d.startswith("event")
         ]
-        print(input_devices)
         devices.extend(input_devices)
 
     return DockerRunner(
