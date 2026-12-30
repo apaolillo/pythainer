@@ -26,3 +26,7 @@ if [ -e "${requirement_file}" ]
 then
   ${pip_exec} install --upgrade --requirement "${requirement_file}"
 fi
+
+# Install pythainer itself in editable mode with its test dependencies, so that
+# the tests and the command-line tool run from this venv.
+${pip_exec} install --editable ".[test]"
