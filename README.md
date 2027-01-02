@@ -6,6 +6,7 @@
 [![License](https://img.shields.io/github/license/apaolillo/pythainer)](LICENSE)
 
 [![DOI](https://joss.theoj.org/papers/10.21105/joss.09059/status.svg)](https://doi.org/10.21105/joss.09059)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18189905.svg)](https://doi.org/10.5281/zenodo.18189905)
 
 [![Lint](https://github.com/apaolillo/pythainer/actions/workflows/codefmt.yml/badge.svg)](https://github.com/apaolillo/pythainer/actions/workflows/codefmt.yml)
 [![Tests](https://github.com/apaolillo/pythainer/actions/workflows/tests.yml/badge.svg)](https://github.com/apaolillo/pythainer/actions/workflows/tests.yml)
