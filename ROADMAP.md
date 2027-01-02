@@ -104,9 +104,11 @@
 - Keep every place that states a Python version in sync, in the same change:
   `requires-python` and the trove classifiers in `pyproject.toml`, the
   `target-version` of black and ruff, `python_version` of mypy, the test
-  matrix in `.github/workflows/tests.yml` and the interpreter used in
-  `.github/workflows/codefmt.yml`. A classifier is only listed if the test
-  matrix covers that version.
+  matrix in `.github/workflows/tests.yml`, the interpreter used in
+  `.github/workflows/codefmt.yml`, the Python badge and the requirements
+  line of `README.md`, and the fallback interpreter of
+  `scripts/install_venv.sh`. A classifier is only listed if the test matrix
+  covers that version.
 
 ## Longer term
 
@@ -174,8 +176,9 @@ CI examples and documentation can progress in parallel at any time.
 - Automate the release. `RELEASING.md` is a manual procedure (changelog
   commit, tag, build, `twine upload`). Replace the publishing part with a
   tag-triggered GitHub workflow using PyPI Trusted Publishing, so that a
-  release is: changelog commit, tag, push.
+  release is: changelog commit, tag, push. The workflow also creates the
+  GitHub Release, which is what makes Zenodo archive the version.
 - Documentation site (#51), then the corresponding README badge.
-- Remaining README badges, each once the thing behind it exists: JOSS paper,
-  Zenodo DOI, test coverage (codecov), type checking (mypy, once the strict
-  options in `pyproject.toml` are enabled).
+- Remaining README badges, each once the thing behind it exists: test
+  coverage (codecov) and type checking (mypy, once the strict options in
+  `pyproject.toml` are enabled).
