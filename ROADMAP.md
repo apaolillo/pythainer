@@ -76,6 +76,14 @@
   get the current behaviour, so that tools built on Pythainer can keep their
   own output readable.
 
+- Bounded build parallelism. The build helpers hardcode one job per CPU
+  (`-j $(nproc)` in `cmake_build_install()`, `project_cmake_build_install()`
+  and `qemu_builder()`). On a machine with many cores and little memory per
+  core, a heavy project such as LLVM with MLIR then exhausts the RAM and can
+  freeze the host. Add a `jobs` parameter to these helpers, defaulting to
+  the current behaviour, and a helper that bounds the number of jobs by the
+  memory of the build machine (one job per N GB of RAM).
+
 ## Planned runners
 
 - Cache volume preset. A partial runner that mounts a persistent cache
