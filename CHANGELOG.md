@@ -34,6 +34,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   11.2.0 needs Python 3.12 or newer to configure, so the default builds on
   `ubuntu:24.04` and `ubuntu:26.04` but no longer on `ubuntu:22.04`: pass
   `version="10.0.2"` to build QEMU there.
+- The LLVM example (`examples/llvm_container.py`) now targets LLVM 23.1.8
+  (was 19.1.0) and bounds its compile jobs by the memory of the build
+  machine (one job per 4 GB of RAM, two link jobs): one job per CPU can
+  exhaust the RAM of a machine with many cores. Its image now comes with a
+  small `add.mlir` file to try the tools on. The VTune example
+  (`examples/intel_vtune.py`) exposes a `get_builder()` function, takes its
+  runner from the builder and names its image `vtune` (was `pythainertest`).
 
 ### Fixed
 
