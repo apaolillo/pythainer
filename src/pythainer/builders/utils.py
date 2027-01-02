@@ -8,6 +8,7 @@ configurations, and ensuring clean installations of software components like CMa
 managing the cloning and building of projects from Git repositories.
 """
 
+import re
 from pathlib import Path
 from typing import Dict, Iterable, List
 
@@ -333,3 +334,75 @@ def project_deb_download_install(
         commands.append(f"rm -f {Path(workdir) / package_name}.deb")
 
     builder.run_multiple(commands=commands)
+
+
+def heredoc_file(
+    builder: PartialDockerBuilder,
+    container_filename: PathType,
+    file_content: str | None = None,
+    host_filename: PathType | None = None,
+    *,
+    run_delimiter: str = "PYTHAINER_RUN_EOF",
+    file_delimiter: str = "PYTHAINER_FILE_EOF",
+) -> None:
+    """
+    Writes a text file into the image, its content embedded in the Dockerfile as a here-document.
+
+    The content is given either as a string (`file_content`) or as a file of the host
+    (`host_filename`), which is read when this function is called: nothing is copied from the
+    build context. The file is written by a RUN instruction, so it belongs to the current user
+    of the builder, and a relative `container_filename` is resolved against the current working
+    directory of the image.
+
+    The content is written as is, without any variable expansion, except that the blank lines
+    at its beginning and at its end are dropped. The resulting file ends with a newline.
+
+    Two here-documents are nested: one gives the script of the RUN instruction, the other the
+    content of the file. No line of the content may be equal to one of their delimiters; pass
+    other delimiters for a content that has such a line.
+
+    Parameters:
+        builder (PartialDockerBuilder): The builder to add the RUN instruction to.
+        container_filename (PathType): The path of the file to write inside the image. It is
+                                       passed unquoted to the shell, so it may contain
+                                       variables such as ${USER_NAME}.
+        file_content (str | None): The content of the file.
+        host_filename (PathType | None): The path of a host file whose content to use.
+        run_delimiter (str): The delimiter of the here-document of the RUN instruction.
+        file_delimiter (str): The delimiter of the here-document of the file content.
+
+    Raises:
+        ValueError: If not exactly one of `file_content` and `host_filename` is given, if the
+                    delimiters are not two different words made of letters, digits and
+                    underscores, or if a line of the content is equal to one of them.
+    """
+    if (file_content is None) == (host_filename is None):
+        raise ValueError("Exactly one of file_content and host_filename must be given.")
+
+    delimiters = (run_delimiter, file_delimiter)
+    if run_delimiter == file_delimiter or not all(
+        re.fullmatch(r"[A-Za-z0-9_]+", delimiter) for delimiter in delimiters
+    ):
+        raise ValueError(
+            "The delimiters must be two different words made of letters, digits and "
+            f"underscores, got {delimiters}."
+        )
+
+    if host_filename is not None:
+        file_content = Path(host_filename).read_text(encoding="utf-8")
+
+    lines = file_content.strip("\n").splitlines()
+    if any(line in delimiters for line in lines):
+        raise ValueError(
+            f"A line of the content is equal to one of the delimiters {delimiters}: "
+            "pass other delimiters with run_delimiter and file_delimiter."
+        )
+
+    script_lines = [
+        f"<<'{run_delimiter}'",
+        f"cat > {container_filename} <<'{file_delimiter}'",
+        *lines,
+        file_delimiter,
+        run_delimiter,
+    ]
+    builder.run(command="\n".join(script_lines))

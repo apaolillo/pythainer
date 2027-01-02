@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `archive.ubuntu.com` is slow or under incident. A common choice is
   `mirror://mirrors.ubuntu.com/mirrors.txt` for automatic geographic
   mirror selection. `security.ubuntu.com` is left untouched.
+- `heredoc_file()` helper in `pythainer.builders.utils`, which writes a text
+  file into the image from a string or from a host file. The content is
+  embedded in the Dockerfile as a here-document, so it needs no build
+  context.
 
 ### Changed
 
