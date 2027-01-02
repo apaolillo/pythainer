@@ -95,7 +95,26 @@ You will need a `~/.pypirc` or to paste your `__token__` API token when prompted
 
 ---
 
-## 5) Verify the release
+## 5) Create the GitHub Release
+
+A tag alone does not make a GitHub Release, and Zenodo archives a version
+only when its GitHub Release is published (the repository must be enabled in
+the GitHub settings of Zenodo).
+
+Write a short summary and the highlights of the release in a file, here
+`notes.md`; GitHub appends the list of merged pull requests:
+
+```bash
+gh release create "v0.X.Y" --verify-tag --title "pythainer v0.X.Y" \
+    --notes "$(cat notes.md)" --generate-notes
+```
+
+The same can be done from the "Releases" page of the repository, with
+"Draft a new release" on the existing tag.
+
+---
+
+## 6) Verify the release
 
 * PyPI page: [https://pypi.org/project/pythainer/](https://pypi.org/project/pythainer/)
 * Clean venv install:
@@ -108,4 +127,8 @@ You will need a `~/.pypirc` or to paste your `__token__` API token when prompted
   deactivate
   ```
 * Check that README renders correctly on PyPI.
+* GitHub: the release is listed as "Latest" on the
+  [Releases page](https://github.com/apaolillo/pythainer/releases).
+* Zenodo: a new version appears under the DOI of all versions,
+  [10.5281/zenodo.18189905](https://doi.org/10.5281/zenodo.18189905).
 * Profit.
